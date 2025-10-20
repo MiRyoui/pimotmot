@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Motmot!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffc1cc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    /* Floating cute elements */
+    .floating {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      opacity: 0.8;
+      animation: float 10s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .heart {
+      background-color: #ff69b4;
+      clip-path: polygon(50% 0%, 61% 19%, 82% 19%, 100% 38%, 100% 62%, 82% 81%, 61% 81%, 50% 100%, 39% 81%, 18% 81%, 0% 62%, 0% 38%, 18% 19%, 39% 19%);
+    }
+
+    .star {
+      background-color: #fff8dc;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .circle {
+      background-color: #ffe4e1;
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      50% { transform: translateY(-50px) rotate(180deg); opacity: 0.7; }
+      100% { transform: translateY(0) rotate(360deg); opacity: 1; }
+    }
+
+    /* Main content area */
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 33%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 3;
+      transition: all 0.5s ease-in-out;
+      max-height: 90vh;
+    }
+
+    .content.scrollable {
+      overflow-y: auto;
+      left: 20%;
+      transform: translate(0, -50%);
+      width: 45%;
+      text-align: left;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.9),
+                   0 0 30px rgba(255, 105, 180, 0.8);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 30px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.9),
+                   0 0 24px rgba(255, 182, 193, 0.8);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+      box-shadow: 0 0 15px rgba(255,105,180,0.8);
+    }
+
+    #no {
+      background-color: #ffffff;
+      color: #ff69b4;
+      box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #fff5f8;
+      display: none;
+      text-shadow: 0 0 10px rgba(255,255,255,0.9),
+                   0 0 20px rgba(255,105,180,0.8);
+      padding-bottom: 20px;
+    }
+
+    #scrollable-content {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: white;
+    }
+
+    #scrollable-content h3 {
+      font-size: 1.8rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #fff8dc;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Message line with small icons */
+    .message-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .gif-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 100px;
+      object-fit:contain;
+      flex-shrink: 0;
+    }
+
+    .heading-line .gif-icon {
+      width: 100px;
+      height: 100px;
+    }
+
+    /* Image container */
+    .image-container {
+      margin: 25px auto;
+      max-width: 90%;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 500px;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Carousel section */
+    .carousel {
+      width: 33%;
+      height: 100%;
+      overflow: hidden;
+      position: absolute;
+      right: 0;
+      top: 0;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+      opacity: 0.25;
+      z-index: 0;
+      transform: rotate(-3deg);
+    }
+
+    .carousel-inner {
+      display: flex;
+      flex-direction: column;
+      animation: scrollImages 25s linear infinite;
+    }
+
+    .carousel-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes scrollImages {
+      0% { transform: translateY(0); }
+      25% { transform: translateY(-55vh); }
+      75% { transform: translateY(-220vh); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating cute elements -->
+  <div class="floating heart" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+  <div class="floating star" style="top: 40%; left: 25%; animation-delay: 2s;"></div>
+  <div class="floating circle" style="top: 70%; left: 10%; animation-delay: 4s;"></div>
+  <div class="floating heart" style="top: 80%; left: 45%; animation-delay: 6s;"></div>
+  <div class="floating star" style="top: 30%; left: 60%; animation-delay: 8s;"></div>
+  <div class="floating circle" style="top: 50%; left: 80%; animation-delay: 1s;"></div>
+
+  <!-- Main content -->
+  <div class="content">
+    <h1>Happy first motmot, my baby! 💖</h1>
+    <h2>Love mo ko? hehehe 😚</h2>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="message">
+      <div class="message-line" style="justify-content: center; font-size: 1.5rem;">
+        <p>Dapat lang love mo ko diba? Awa nalang kung indi hahahhaha</p>
+      </div>
+
+      <div id="scrollable-content">
+        <div class="message-line heading-line">
+          <img src="Cat Love GIF.gif" alt="Heart GIF" class="gif-icon"/>
+          <h3>Wow nag first motmot sila, yipiee!!</h3>
+        </div>
+        <p>Hahaha u were just my happy crush at first tas naging "hindi na 'to happy crush gagi, gusto ko na sya talaga" to "crush pa ba to? 3 months lagpas na" to "okay, love ko na sha, will risk everything for this girl kahit alam kong impossible" to tuloy-tuloy na pangungulit since day 1 and nagkakaroon ng tampuhan and others until maging bebe na kita wehfjwekfawhejkfh. hahahah so kilig bebe (˶˃ ᵕ ˂˶) .ᐟ.ᐟ hehe mwa!! 💞</p>
+        <br>
+        <p>Didn't think na we'll reach this point hahaha pero please do know na kahit lagi kitang inaasar and such, kahit nagkakaroon tayo ng misunderstandings, i'm vv happy and grateful to have uuuuu, my babyyyy. hehhehehe 🥰<br> mina-manifest ko lang dati na maging tayo kahit nakailang friendzone ka sakin HAHAHAHHAHAHAHAHAH aliwww. but anws, im so glad talaga na i get to take care of my bebe. I know you don't like being exposed sa socmeds, pero hahahha let me for this day, they don't know about us naman bebe. For them, you're my crush na hindi ko mage-get kahit kelan ahhahahaha but look at us nooowwww!!! We're togetherrr hehehehe. so kiligggg. 🥰 </p>
+        <br>
+        <p>I know we're just starting our relationship pero 'di ko lang din talaga matanggi every time na magkakaroon ako realization every night before I go to sleep and think of you na no words can express how much I love u hehehe. Cringe noh? dedma muna sa basher hahahha. Sorry if i'm too clingy and makulit na minsan hahahha i really want ur attention talaga and i just love it so much seeing you happy with me and to others na ginagawa natin when we're together hahahhaha. I know I dont have that much to offer, but I swear bebe na I'd risk and stand for you when things get our way, okayy? I'm here lang palagi, your one call away, your kakampi, your bebe na makulit, your taga-asar, your loveydoves. Just lean on me bebe if things get your way ah? I'm here lang and I wont leave. Mwaa!! </p>
+        <br>
+        <h2> NYAHAHA FIRST PIC WITH MY BOSSING. WOW. hahha u're so pretty talaga bebe palagi ˃ 𖥦 ˂</h2>
+        <div class="image-container">
+          <img src="479362360_1363118445101061_9077891322489412426_n.jpg" alt="Memory">
+        </div>
+
+        <div class="message-line heading-line">
+          <img src="I Love You Chick GIF.gif" alt="Calendar GIF" class="gif-icon"/>
+          <h3>LOVE U SO MUCH, MY CHINA EDRIANNEE!!! 🥰🫶</h3>
+        </div>
+        <p>I'm so proud of you palagi, my bebeloves! Happy motmot, my bossing!! Love na love kita so muchhh!! I'm sorry ganito lang nakayanan ko ngayon haahhahaha. Na-realize ko rin na hindi lang kita bebe, you're also my org buddy hahahahha. My pretty VP. Pres and VP Couple tandem. perpakk
+                       
+                          <br> Thank you for loving me, bebe. dati talaga sobrang hopeless ko for us kasi I know na parang wala talagang mangyayari na tayo, pero ayoooon. Turned have Tables hahahahha. You're always on my prayers. U and ur fam ahahahaha. I wont say anything much longer pa. I love you so much, my baby!! 😘🫶</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="carousel">
+    <div class="carousel-inner">
+      <img src="Picapica-photostrip 3.jpg" alt="pic1">
+      <img src="qwewqe.jpg" alt="pic2">
+      <img src="Picapica-photostrip 3.jpg" alt="pic3">
+      <img src="qwewqe.jpg" alt="pic4">
+    </div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const content = document.querySelector(".content");
+
+    // Make "No" button move away
+    noButton.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noButton.offsetWidth - 100);
+      const y = Math.random() * (window.innerHeight - noButton.offsetHeight - 100);
+      noButton.style.position = "absolute";
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+    });
+
+    // When "Yes" is clicked
+    yesButton.addEventListener("click", () => {
+      message.style.display = "block";
+      yesButton.style.display = "none";
+      noButton.style.display = "none";
+      content.classList.add("scrollable");
+      content.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
